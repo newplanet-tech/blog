@@ -1,0 +1,21 @@
+# 说说 / 动态数据
+# 新增一条 = 复制一段，改日期和内容，然后 `npx hexo clean && npx hexo g`
+# 字段说明：
+#   date     必填，格式 YYYY-MM-DD HH:mm:ss
+#   text     必填，正文（支持简单 HTML，比如 <br> <a>）
+#   images   选填，图片地址数组；图片放在 source/images/memos/ 下，写 /images/memos/xxx.jpg
+#   mood     选填，左上角的小标签，比如 学习 / 生活 / 折腾
+
+- date: 2026-11-29 21:30:00
+  mood: 折腾
+  text: 博客终于跑起来了。从 Node 环境到主题本地化，踩了不少网络的坑，但「破而后立」这件事，第一步算是迈出去了。
+  images:
+    - /images/cover/(2).jpg.webp
+
+- date: 2026-11-29 19:00:00
+  mood: 学习
+  text: 今天重新看了一遍 C 语言的指针和数组，把「指针是变量、数组名不是」这句话抄在本子上了。硬件出身的我，软件基本功还得补。
+
+- date: 2026-11-28 22:10:00
+  mood: 生活
+  text: 焊完板子抬头已经十一点，窗外没什么人。记录一句：<b>Break. Rebuild. Survive. Rise.</b>
