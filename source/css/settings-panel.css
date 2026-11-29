@@ -249,3 +249,30 @@ body {
     display: none;
   }
 }
+
+/* ---------- 暗色模式下的补充修正 ---------- */
+[data-theme='dark'] #page-header.nav-fixed #nav,
+[data-theme='dark'] #nav {
+  background: rgba(16, 20, 26, .72) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+[data-theme='dark'] #nav .site-name,
+[data-theme='dark'] #nav a {
+  color: #e6e8ec !important;
+}
+
+[data-theme='dark'] #article-container figure.highlight,
+[data-theme='dark'] #article-container pre {
+  background: rgba(255, 255, 255, .04);
+  border-color: rgba(255, 255, 255, .08);
+}
+
+[data-theme='dark'] #article-container table th {
+  background: rgba(143, 183, 209, .14);
+}
+
+[data-theme='dark'] #pagination .page-number,
+[data-theme='dark'] #pagination .extend {
+  color: #d7dde5;
+}
