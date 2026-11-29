@@ -16,3 +16,10 @@ Thumbs.db
 
 # hexo cache
 db.json
+
+# 转换前的原始大图（保留在本地但不提交，可手动删除）
+source/images/banner/*.webp.jpg
+source/images/banner/*.webp.png
+source/images/banner/*.jpg
+source/images/banner/*.png
+source/images/banner/*.jpeg

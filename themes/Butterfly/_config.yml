@@ -170,7 +170,7 @@ subtitle:
   # If you close the typewriter effect, the subtitle will only show the first line of sub
   sub:
     - Break. Rebuild. Survive. Rise.
-    - 破而后立，无限进步
+    - 破而后立，不要放弃
 
 # Article layout on the homepage
 # 1: Cover on the left, info on the right
@@ -298,7 +298,7 @@ aside:
       link: https://github.com/newplanet-tech
   card_announcement:
     enable: true
-    content: Break. Rebuild. Survive. Rise. —— 破而后立，无限进步
+    content: Break. Rebuild. Survive. Rise. —— 破而后立，不要放弃
   card_recent_post:
     enable: true
     # If set 0 will show all

@@ -2,11 +2,11 @@
 ## Docs: https://hexo.io/docs/configuration.html
 
 # Site
-title: Break. Rebuild. Survive. Rise.
-subtitle: '破而后立，无限进步'
+title: NewPlanet.
+subtitle: '破而后立，不要放弃'
 description: '记录生活、照片视频与学习感悟，督促自己无限进步。'
-keywords: '嵌入式, 学习笔记, 生活感悟, 摄影'
-author: '流转画'
+keywords: '嵌入式硬件, 学习笔记, 生活感悟, 摄影'
+author: 'PLANET'
 language: zh-CN
 timezone: 'Asia/Shanghai'
 
@@ -83,6 +83,9 @@ pagination_dir: page
 # Include / Exclude file(s)
 include:
 exclude:
+  # 临时：转换前的大图（.webp 已就位，删掉原图后可移除这两行）
+  - "images/banner/*.jpg"
+  - "images/banner/*.png"
 ignore:
 
 # Extensions
