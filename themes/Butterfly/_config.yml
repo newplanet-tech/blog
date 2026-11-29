@@ -66,10 +66,10 @@ avatar:
 disable_top_img: false
 
 # If the banner of page not setting, it will show the default_top_img
-default_top_img: /images/banner/page.webp
+default_top_img: /images/banner/page.webp?v=20261130a
 
 # The banner image of index page
-index_img: /images/banner/home.webp
+index_img: /images/banner/home.webp?v=20261130a
 
 # The banner image of archive page
 archive_img:
@@ -105,8 +105,8 @@ cover:
   archives_enable: true
   # When cover is not set, the default cover is displayed
   default_cover:
-    - /images/banner/cover1.webp
-    - /images/banner/cover2.webp
+    - /images/banner/cover1.webp?v=20261130a
+    - /images/banner/cover2.webp?v=20261130a
 
 # Replace Broken Images
 error_img:

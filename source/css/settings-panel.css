@@ -7,7 +7,7 @@
   position: fixed;
   inset: -60px;
   z-index: -2;
-  background: url('/images/banner/bg-night.webp') center / cover no-repeat;
+  background: url('/images/banner/bg-night.webp?v=20261130a') center / cover no-repeat;
   filter: blur(var(--np-bg-blur, 0px)) saturate(var(--np-bg-sat, 104%)) contrast(var(--np-bg-contrast, 103%)) brightness(var(--np-bg-bright, 96%));
   transform: scale(1.04);
   transition: filter .35s ease;
