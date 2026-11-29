@@ -177,6 +177,21 @@ body.np-pjax-out #page {
   align-items: flex-end;
   gap: 10px;
   user-select: none;
+  /* 容器本身不接收点击，否则会挡住右侧 Dock 的按钮 */
+  pointer-events: none;
+}
+
+/* 只有圆球和展开后的面板可点 */
+#mp-orb {
+  pointer-events: auto;
+}
+
+#mp-panel {
+  pointer-events: none;
+}
+
+#mp-panel:not(.hidden) {
+  pointer-events: auto;
 }
 
 #mp-orb {
