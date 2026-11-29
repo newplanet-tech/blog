@@ -23,15 +23,28 @@
   }
 
   /* ---------------- 分类宫格 ---------------- */
+  var catsLoading = false;
+
+  function dedupeCats() {
+    var boxes = document.querySelectorAll('#np-cats');
+    for (var i = 1; i < boxes.length; i++) boxes[i].remove();
+  }
+
   function renderCats() {
     var host = document.getElementById('recent-posts');
     if (!host) return;
-    if (document.getElementById('np-cats')) return;
+    if (host.querySelector('#np-cats')) { dedupeCats(); return; }
+    if (catsLoading) return;
 
+    catsLoading = true;
     fetch('/np-cats.json')
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (cats) {
         if (!Array.isArray(cats) || !cats.length) return;
+
+        // 先清掉可能残留的旧宫格，保证全站只有一个
+        document.querySelectorAll('#np-cats').forEach(function (el) { el.remove(); });
+
         var box = document.createElement('div');
         box.id = 'np-cats';
         var grid = document.createElement('div');
@@ -45,15 +58,17 @@
             '<span class="np-cat-icon"><i class="fas ' + iconFor(c.name) + '"></i></span>' +
             '<span class="np-cat-info">' +
             '<span class="np-cat-name">' + c.name + '</span>' +
-            '<span class="np-cat-count">' + c.count + ' 篇文章</span>' +
+            '<span class="np-cat-count">' + (typeof c.count === 'number' ? c.count : 0) + ' 篇文章</span>' +
             '</span>';
           grid.appendChild(a);
         });
 
         box.appendChild(grid);
-        host.insertBefore(box, host.firstChild);
+        var live = document.getElementById('recent-posts');
+        if (live) live.insertBefore(box, live.firstChild);
       })
-      .catch(function () {});
+      .catch(function () {})
+      .finally(function () { catsLoading = false; });
   }
 
   /* ---------------- 功能 Dock ---------------- */
@@ -87,6 +102,8 @@
   function boot() {
     renderCats();
     buildDock();
+    // 兜底：万一 pjax 反复插入，每隔几秒清一次重复的宫格
+    setInterval(dedupeCats, 2500);
   }
 
   if (document.readyState === 'loading') {
@@ -97,6 +114,7 @@
 
   document.addEventListener('pjax:complete', function () {
     buildDock();
+    dedupeCats();
     setTimeout(renderCats, 80);
   });
 })();
