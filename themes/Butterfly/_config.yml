@@ -1080,9 +1080,11 @@ inject:
     - <link rel="stylesheet" href="/css/butterfly-custom.css">
     - <link rel="stylesheet" href="/css/effects.css">
     - <link rel="stylesheet" href="/css/effects-extra.css">
+    - <link rel="stylesheet" href="/css/settings-panel.css">
   bottom:
     - <script src="/js/site.js" data-pjax></script>
     - <script src="/js/site-extra.js" data-pjax></script>
+    - <script src="/js/settings-panel.js" data-pjax></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
