@@ -6,6 +6,7 @@ categories:
 tags:
   - 开始
   - Hexo
+cover: /images/banner/cover1.webp
 ---
 
 ## 破而后立

@@ -5,6 +5,7 @@ categories:
   - 生活感悟
 tags:
   - 随笔
+cover: /images/cover/coast.webp
 ---
 
 示波器的风扇声比实验室的空调还吵。

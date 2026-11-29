@@ -6,6 +6,8 @@ categories:
 tags:
   - C语言
   - 指针
+cover: /images/banner/cover2.webp
+top: true
 ---
 
 这是一篇示例文章，演示**分类、标签、代码块、本地图片**四件事怎么写。
