@@ -1,6 +1,6 @@
 /* ============================================================
-   site.js —— 舒适版交互（进度条 / 渐显 / 悬浮播放器）
-   说明：本文件通过 Butterfly 的 inject 注入，带 data-pjax 以便 pjax 后重新执行
+   site.js —— 交互特效（进度条 / 渐显 / 播放器 / 光标柔光 / 花瓣 / 卡片倾斜）
+   通过 Butterfly inject 注入，带 data-pjax 以便 pjax 后重新执行
    ============================================================ */
 (function () {
   'use strict';
@@ -9,7 +9,11 @@
   var POS_KEY = 'np_player_pos';
   var OPEN_KEY = 'np_player_open';
 
-  /* ---------------- 1. 顶部阅读进度条 ---------------- */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = window.matchMedia('(pointer: coarse)').matches;
+  var fancy = !reduceMotion && !coarse;
+
+  /* ---------------- 1. 阅读进度条 ---------------- */
   function initProgress() {
     if (document.getElementById('scroll-progress')) return;
     var bar = document.createElement('div');
@@ -28,7 +32,7 @@
   /* ---------------- 2. 滚动渐显 ---------------- */
   var io = null;
   function initReveal() {
-    if (!('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window) || reduceMotion) return;
     var nodes = document.querySelectorAll(
       '#recent-posts .recent-post-item, #aside-content .card-widget, .flink-list-item, figure.gallery-group'
     );
@@ -51,23 +55,154 @@
       io.observe(n);
     });
 
-    // 兜底：万一观察器没触发，2.5 秒后强制显示，避免内容"消失"
-    setTimeout(function () {
-      nodeListForceShow();
-    }, 2500);
+    setTimeout(forceShowVisible, 2500);
   }
 
-  function nodeListForceShow() {
+  function forceShowVisible() {
     document.querySelectorAll('.reveal-init:not(.reveal-in)').forEach(function (n) {
-      var r = n.getBoundingClientRect();
-      if (r.top < window.innerHeight + 40) n.classList.add('reveal-in');
+      if (n.getBoundingClientRect().top < window.innerHeight + 40) n.classList.add('reveal-in');
     });
   }
 
-  /* ---------------- 3. 悬浮播放器 ---------------- */
+  /* ---------------- 3. 光标柔光 ---------------- */
+  function initCursorGlow() {
+    if (!fancy || document.getElementById('np-cursor-glow')) return;
+    var glow = document.createElement('div');
+    glow.id = 'np-cursor-glow';
+    document.body.appendChild(glow);
+
+    var x = window.innerWidth / 2, y = window.innerHeight / 2;
+    var tx = x, ty = y, shown = false;
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!shown) { shown = true; glow.classList.add('on'); }
+    }, { passive: true });
+
+    (function loop() {
+      x += (tx - x) * 0.12;
+      y += (ty - y) * 0.12;
+      glow.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------------- 4. 花瓣 ---------------- */
+  function initPetals() {
+    if (!fancy || document.getElementById('np-petals')) return;
+    var canvas = document.createElement('canvas');
+    canvas.id = 'np-petals';
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var colors = ['rgba(255,214,224,', 'rgba(255,236,242,', 'rgba(214,232,245,'];
+    var petals = [];
+    var count = window.innerWidth < 900 ? 10 : 18;
+
+    for (var i = 0; i < count; i++) {
+      petals.push({
+        x: Math.random() * 1600,
+        y: Math.random() * 900,
+        r: 4 + Math.random() * 6,
+        speed: 0.25 + Math.random() * 0.55,
+        sway: 0.6 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI,
+        rotSpeed: (Math.random() - 0.5) * 0.02,
+        alpha: 0.25 + Math.random() * 0.35,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    var t = 0;
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      t += 0.01;
+      for (var i = 0; i < petals.length; i++) {
+        var p = petals[i];
+        p.y += p.speed;
+        p.x += Math.sin(t * p.sway + p.phase) * 0.5;
+        p.rot += p.rotSpeed;
+        if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+        if (p.x > W + 20) p.x = -20;
+        if (p.x < -20) p.x = W + 20;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color + p.alpha + ')';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  /* ---------------- 5. 卡片倾斜 + 光斑 ---------------- */
+  function initTilt() {
+    if (!fancy) return;
+    var cards = document.querySelectorAll('#recent-posts .recent-post-item, #aside-content .card-widget');
+    cards.forEach(function (card) {
+      if (card.dataset.npTilt) return;
+      card.dataset.npTilt = '1';
+      card.classList.add('np-tilt');
+
+      card.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--np-mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--np-my', (py * 100).toFixed(1) + '%');
+        var rx = (0.5 - py) * 4;
+        var ry = (px - 0.5) * 4;
+        card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+      });
+
+      card.addEventListener('pointerleave', function () {
+        card.style.transform = '';
+        card.style.removeProperty('--np-mx');
+        card.style.removeProperty('--np-my');
+      });
+    });
+  }
+
+  /* ---------------- 6. 首屏微视差 ---------------- */
+  function initParallax() {
+    if (!fancy) return;
+    var header = document.querySelector('#page-header.full_page');
+    if (!header) return;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, window.innerHeight) * 0.18;
+        header.style.backgroundPositionY = 'calc(50% + ' + y.toFixed(0) + 'px)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---------------- 7. 悬浮音乐播放器 ---------------- */
   function buildPlayer() {
     if (document.getElementById('mini-player')) return;
-    // 音乐页里已经有完整播放器，不重复显示悬浮球
     if (/^\/music\/?/.test(location.pathname)) return;
 
     var wrap = document.createElement('div');
@@ -92,7 +227,6 @@
     wrap.appendChild(orb);
     document.body.appendChild(wrap);
 
-    /* 位置：默认右下，拖动后记住 */
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(POS_KEY) || 'null'); } catch (e) { saved = null; }
     if (saved && typeof saved.left === 'number') {
@@ -102,13 +236,11 @@
       wrap.style.bottom = 'auto';
     }
 
-    /* 展开状态记忆 */
     var open = false;
     try { open = localStorage.getItem(OPEN_KEY) === '1'; } catch (e) { open = false; }
     if (open) { panel.classList.remove('hidden'); orb.classList.add('playing'); }
 
-    var moved = false;
-    var dragging = false;
+    var moved = false, dragging = false;
     var startX = 0, startY = 0, startLeft = 0, startTop = 0, pointerId = null;
 
     orb.addEventListener('pointerdown', function (ev) {
@@ -170,11 +302,27 @@
     }
   }
 
-  /* ---------------- 启动 & pjax 兼容 ---------------- */
+  /* ---------------- 8. pjax 过渡 ---------------- */
+  function initPjaxFade() {
+    if (reduceMotion) return;
+    document.addEventListener('pjax:send', function () {
+      document.body.classList.add('np-pjax-out');
+    });
+    document.addEventListener('pjax:complete', function () {
+      document.body.classList.remove('np-pjax-out');
+    });
+  }
+
+  /* ---------------- 启动 ---------------- */
   function boot() {
     initProgress();
     initReveal();
+    initCursorGlow();
+    initPetals();
+    initTilt();
+    initParallax();
     buildPlayer();
+    initPjaxFade();
   }
 
   if (document.readyState === 'loading') {
@@ -183,13 +331,10 @@
     boot();
   }
 
-  // Butterfly 的 pjax 切换页面后，新增的卡片需要重新观察
   document.addEventListener('pjax:complete', function () {
-    initReveal();
     initProgress();
-  });
-  document.addEventListener('pjax:success', function () {
     initReveal();
-    initProgress();
+    initTilt();
+    initParallax();
   });
 })();
