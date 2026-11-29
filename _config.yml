@@ -11,8 +11,8 @@ language: zh-CN
 timezone: 'Asia/Shanghai'
 
 # URL
-## 先留空/占位，第四阶段部署到 Cloudflare Pages 后再改成真实域名
-url: https://your-blog.pages.dev
+## 线上地址（Cloudflare Pages）
+url: https://newplanet.pages.dev
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
