@@ -1082,6 +1082,8 @@ inject:
     - <link rel="stylesheet" href="/css/effects-extra.css">
     - <link rel="stylesheet" href="/css/settings-panel.css">
     - <link rel="stylesheet" href="/css/aside-widgets.css">
+    - <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    - <meta name="theme-color" content="#0f141b">
     - <link rel="stylesheet" href="/css/nav-extras.css">
     - <link rel="stylesheet" href="/css/layout-extras.css">
   bottom:
