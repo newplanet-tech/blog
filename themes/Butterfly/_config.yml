@@ -1077,22 +1077,22 @@ css_prefix: true
 # Insert the code to head (before '</head>' tag) and the bottom (before '</body>' tag)
 inject:
   head:
-    - <link rel="stylesheet" href="/css/butterfly-custom.css">
-    - <link rel="stylesheet" href="/css/effects.css">
-    - <link rel="stylesheet" href="/css/effects-extra.css">
-    - <link rel="stylesheet" href="/css/settings-panel.css">
-    - <link rel="stylesheet" href="/css/aside-widgets.css">
+    - <link rel="stylesheet" href="/css/butterfly-custom.css?v=20261129c">
+    - <link rel="stylesheet" href="/css/effects.css?v=20261129c">
+    - <link rel="stylesheet" href="/css/effects-extra.css?v=20261129c">
+    - <link rel="stylesheet" href="/css/settings-panel.css?v=20261129c">
+    - <link rel="stylesheet" href="/css/aside-widgets.css?v=20261129c">
     - <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     - <meta name="theme-color" content="#0f141b">
-    - <link rel="stylesheet" href="/css/nav-extras.css">
-    - <link rel="stylesheet" href="/css/layout-extras.css">
+    - <link rel="stylesheet" href="/css/nav-extras.css?v=20261129c">
+    - <link rel="stylesheet" href="/css/layout-extras.css?v=20261129c">
   bottom:
-    - <script src="/js/site.js" data-pjax></script>
-    - <script src="/js/site-extra.js" data-pjax></script>
-    - <script src="/js/settings-panel.js" data-pjax></script>
-    - <script src="/js/aside-widgets.js" data-pjax></script>
-    - <script src="/js/nav-extras.js" data-pjax></script>
-    - <script src="/js/layout-extras.js" data-pjax></script>
+    - <script src="/js/site.js?v=20261129c" data-pjax></script>
+    - <script src="/js/site-extra.js?v=20261129c" data-pjax></script>
+    - <script src="/js/settings-panel.js?v=20261129c" data-pjax></script>
+    - <script src="/js/aside-widgets.js?v=20261129c" data-pjax></script>
+    - <script src="/js/nav-extras.js?v=20261129c" data-pjax></script>
+    - <script src="/js/layout-extras.js?v=20261129c" data-pjax></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work

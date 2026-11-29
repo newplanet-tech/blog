@@ -216,7 +216,19 @@ menu:
 
 比如想把强调色换成暖橙，只改 `--accent: #c98a5b;` 一处，全站跟着变。
 
-### 3. 关掉某个特效
+### 3. 改完样式/脚本后记得升版本号
+
+自定义的 CSS/JS 在主题配置里是带版本号注入的：
+
+```yaml
+- <link rel="stylesheet" href="/css/butterfly-custom.css?v=20261129c">
+- <script src="/js/site.js?v=20261129c" data-pjax></script>
+```
+
+改了这些文件后，把 `v=` 后面的字符串换一下（比如 `20261129d`），
+否则浏览器会继续用缓存里的旧文件，看起来像"改了没生效"。
+
+### 4. 关掉某个特效
 
 打开 `source/js/site.js`，找到 `function boot()`，把不想要的那一行注释掉：
 
