@@ -140,6 +140,11 @@
     panel.querySelector('#np-close2').addEventListener('click', close);
   }
 
+  window.npToggleSettings = function () {
+    var panel = document.getElementById('np-settings');
+    if (panel) panel.classList.toggle('open');
+  };
+
   /* ---------- 齿轮按钮 ---------- */
   function buildButton() {
     if (document.getElementById('np-set-btn')) return;

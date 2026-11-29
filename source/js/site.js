@@ -318,7 +318,7 @@
     initProgress();
     initReveal();
     initPetals();
-    initTilt();
+    // initTilt(); // 关闭：悬停不再倾斜/闪光
     initParallax();
     buildPlayer();
     initPjaxFade();
@@ -333,7 +333,7 @@
   document.addEventListener('pjax:complete', function () {
     initProgress();
     initReveal();
-    initTilt();
+    // initTilt(); // 关闭：悬停不再倾斜/闪光
     initParallax();
   });
 })();
