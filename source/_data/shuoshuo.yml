@@ -1,0 +1,24 @@
+# 说说 / 动态数据（Butterfly 原生 shuoshuo 页面）
+# 新增一条 = 复制一段，改日期和内容，然后 git push
+# 字段：date 必填；content 必填（支持 HTML）；tags 选填；author/avatar 选填
+
+- author: 流转画
+  avatar: /img/avatar.png
+  date: 2026-11-29 21:30:00
+  content: 博客终于跑起来了。从 Node 环境到主题本地化，踩了不少网络的坑，但「破而后立」这件事，第一步算是迈出去了。
+  tags:
+    - 折腾
+
+- author: 流转画
+  avatar: /img/avatar.png
+  date: 2026-11-29 19:00:00
+  content: 今天重新看了一遍 C 语言的指针和数组，把「指针是变量、数组名不是」这句话抄在本子上了。硬件出身的我，软件基本功还得补。
+  tags:
+    - 学习
+
+- author: 流转画
+  avatar: /img/avatar.png
+  date: 2026-11-28 22:10:00
+  content: 焊完板子抬头已经十一点，窗外没什么人。记录一句：<b>Break. Rebuild. Survive. Rise.</b>
+  tags:
+    - 生活

@@ -1,0 +1,20 @@
+extends includes/layout.pug
+
+block content
+  - var albums = (site.data && site.data.gallery) ? site.data.gallery : []
+  #page
+    .page
+      .page-content
+        .gallery-group-main
+          if albums.length === 0
+            p.memo-empty 还没有相册，去 source/_data/gallery.yml 里加一个吧。
+          each a in albums
+            figure.gallery-group
+              img.gallery-group-img(src=a.cover alt=a.name loading='lazy')
+              figcaption
+                .gallery-group-name= a.name
+                p= a.desc
+                if a.count
+                  p= a.count + ' 张'
+                if a.link
+                  a(href=a.link title=a.name)

@@ -87,7 +87,7 @@ ignore:
 
 # Extensions
 ## 主题目录名要和 themes/ 下的文件夹名完全一致
-theme: SakuraPlus
+theme: Butterfly   # 预览对比用，确认后保留/回滚
 
 # Deployment
 ## 第四阶段用 GitHub + Cloudflare Pages，这里先留空
