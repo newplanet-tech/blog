@@ -1,0 +1,141 @@
+/* ============================================================
+   进阶特效 · 第二层（更狠）
+   ============================================================ */
+
+/* ---------- 启动动画 ---------- */
+#np-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #10141a;
+  color: #e8eef4;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+#np-preloader.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#np-preloader .np-prelogo {
+  font-size: 1.4rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  opacity: .9;
+  animation: np-fadeup .9s ease both;
+}
+
+#np-preloader .np-prebar {
+  width: 160px;
+  height: 2px;
+  background: rgba(255, 255, 255, .15);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+#np-preloader .np-prebar i {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, #8fb7d1, #e0c9e6);
+  animation: np-slide 1.1s ease-in-out infinite;
+}
+
+@keyframes np-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(320%); }
+}
+
+@keyframes np-fadeup {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: .9; transform: none; }
+}
+
+/* ---------- 首屏标题逐字浮现 ---------- */
+#page-header #site-title .np-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px) rotate(2deg);
+  animation: np-char-in .62s cubic-bezier(.22, .61, .36, 1) forwards;
+}
+
+@keyframes np-char-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 点击涟漪 ---------- */
+.np-ripple {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9995;
+  border: 1.5px solid rgba(143, 183, 209, .9);
+  animation: np-ripple .7s ease-out forwards;
+}
+
+@keyframes np-ripple {
+  0% { transform: scale(.4); opacity: .9; }
+  100% { transform: scale(9); opacity: 0; }
+}
+
+/* ---------- 卡片光泽扫过 ---------- */
+.np-tilt::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: skewX(-18deg);
+  transition: left .7s ease;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.np-tilt:hover::before {
+  left: 120%;
+}
+
+/* ---------- 导航栏滚动隐藏 ---------- */
+#nav {
+  transition: transform .35s cubic-bezier(.22, .61, .36, 1), background .3s ease;
+}
+
+#nav.np-nav-hidden {
+  transform: translateY(-110%);
+}
+
+/* ---------- 回到顶部鼠标跟随 ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  #np-preloader {
+    display: none;
+  }
+  #page-header #site-title .np-char {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  #np-preloader .np-prelogo {
+    font-size: 1.1rem;
+  }
+}
