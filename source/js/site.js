@@ -317,7 +317,6 @@
   function boot() {
     initProgress();
     initReveal();
-    initCursorGlow();
     initPetals();
     initTilt();
     initParallax();

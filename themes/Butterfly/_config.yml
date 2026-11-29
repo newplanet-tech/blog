@@ -1082,11 +1082,13 @@ inject:
     - <link rel="stylesheet" href="/css/effects-extra.css">
     - <link rel="stylesheet" href="/css/settings-panel.css">
     - <link rel="stylesheet" href="/css/aside-widgets.css">
+    - <link rel="stylesheet" href="/css/nav-extras.css">
   bottom:
     - <script src="/js/site.js" data-pjax></script>
     - <script src="/js/site-extra.js" data-pjax></script>
     - <script src="/js/settings-panel.js" data-pjax></script>
     - <script src="/js/aside-widgets.js" data-pjax></script>
+    - <script src="/js/nav-extras.js" data-pjax></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
