@@ -65,7 +65,7 @@ avatar:
 disable_top_img: false
 
 # If the banner of page not setting, it will show the default_top_img
-default_top_img: /images/banner/bg.webp
+default_top_img: /images/banner/page.webp
 
 # The banner image of index page
 index_img: /images/banner/home.webp
@@ -488,8 +488,8 @@ math:
 search:
   # Choose: algolia_search / local_search / docsearch
   # leave it empty if you don't need search
-  use:
-  placeholder:
+  use: local_search
+  placeholder: '搜索文章…'
 
   # Algolia Search
   algolia_search:

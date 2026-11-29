@@ -1,22 +1,22 @@
 # 相册数据
 # 每个相册 = 一张封面 + 名字 + 描述 + 可选链接（链到一篇文章或外部页面）
-# 图片放在 source/images/albums/ 下，写 /images/albums/xxx.jpg
+# 封面图片放 source/images/cover/ 下，写 /images/cover/xxx.webp
 # 想直接展示多张图：把图片放进 source/images/albums/<相册名>/，链接指向包含这些图的文章
 
-- name: 日系日常
-  desc: 主题自带示例图，换成你自己的照片
-  cover: /images/cover/(0).jpg.webp
+- name: 山里
+  desc: 雾散之前，山是软的
+  cover: /images/cover/canyon.webp
   count: 8
   link: /2026/11/29/hello-world/
 
-- name: 随手拍
-  desc: 手机拍的，不加滤镜
-  cover: /images/cover/(3).jpg.webp
+- name: 海
+  desc: 风大的时候，海是灰色的
+  cover: /images/cover/coast.webp
   count: 5
   link:
 
-- name: 实验室
-  desc: 焊台、示波器、还有永远调不通的板子
-  cover: /images/cover/(6).jpg.webp
+- name: 水
+  desc: 浪花、瀑布、和看不见的流动
+  cover: /images/cover/wave.webp
   count: 12
   link:

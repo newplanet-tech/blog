@@ -92,3 +92,10 @@ theme: Butterfly   # 预览对比用，确认后保留/回滚
 # Deployment
 ## 第四阶段用 GitHub + Cloudflare Pages，这里先留空
 deploy:
+
+# Local search (hexo-generator-searchdb)
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
