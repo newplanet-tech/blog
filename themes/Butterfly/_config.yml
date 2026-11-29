@@ -1008,10 +1008,10 @@ note:
 
 # https://github.com/MoOx/pjax
 pjax:
-  enable: false
+  enable: true
   # Exclude the specified pages from pjax, such as '/music/'
   exclude:
-    # - /xxxxxx/
+    - /music/
 
 # Snackbar - Toast Notification
 # https://github.com/polonel/SnackBar
@@ -1078,8 +1078,9 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/css/butterfly-custom.css">
+    - <link rel="stylesheet" href="/css/effects.css">
   bottom:
-    # - <script src="xxxx"></script>
+    - <script src="/js/site.js" data-pjax></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
