@@ -713,6 +713,8 @@ baidu_analytics:
 google_analytics:
 
 # https://www.cloudflare.com/zh-tw/web-analytics/
+# 用法：Cloudflare 控制台 → Web Analytics → 添加站点 → 复制 beacon 脚本里的 token，
+# 粘到下面这行冒号后面（形如 cloudflare_analytics: ab12cd34ef56...）
 cloudflare_analytics:
 
 # https://clarity.microsoft.com/
