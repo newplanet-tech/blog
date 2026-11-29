@@ -79,18 +79,19 @@
   right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 9997;
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  pointer-events: auto;
 }
 
 #np-dock button {
   position: relative;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   padding: 0;
-  border-radius: 11px;
+  border-radius: 12px;
   cursor: pointer;
   color: #dbe6ef;
   background: rgba(20, 25, 32, .55);
@@ -105,8 +106,9 @@
 #np-dock button:hover {
   background: rgba(91, 124, 153, .6);
   color: #fff;
-  transform: translateX(-3px);
 }
+
+/* 不用位移做 hover，否则指针在边缘会来回抖动，感觉"点不动" */
 
 #np-dock button::after {
   content: attr(data-label);
@@ -149,4 +151,14 @@
   #np-cats .np-cats-grid {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
+}
+/* 点击反馈：按下去有轻微回弹，手感更"灵敏" */
+#np-dock button:active {
+  transform: scale(.92);
+}
+
+#np-dock button,
+#np-top {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }

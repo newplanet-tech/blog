@@ -49,21 +49,14 @@
   opacity: .75;
 }
 
-/* ---------- 首屏标题渐变 ---------- */
+/* ---------- 首屏标题（纯白 + 柔和光晕，不再用渐变裁切） ----------
+   注意：不要用 background-clip:text + transparent，否则逐字动画拆成
+   span 后字会整体消失（背景裁切只作用于父元素自己的文字）。
+   ------------------------------------------------ */
 #page-header #site-title {
-  background: linear-gradient(100deg, #ffffff 10%, #cfe3f0 40%, #ffffff 60%, #e7d9ea 85%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, .35));
-  animation: np-shine 9s ease-in-out infinite;
-}
-
-@keyframes np-shine {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .35), 0 8px 34px rgba(0, 0, 0, .45);
 }
 
 /* ---------- 卡片：跟随鼠标的光斑 + 微倾斜 ---------- */
