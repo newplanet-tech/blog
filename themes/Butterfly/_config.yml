@@ -58,6 +58,9 @@ social:
 
 favicon: /images/favicon.ico
 
+# 首页正中间的大字（只影响首页；左上角站名和标签页标题仍读站点配置的 title）
+hero_title: HappyBirthday.NewPlanet
+
 avatar:
   img: /img/avatar.png
   effect: false
